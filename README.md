@@ -14,6 +14,8 @@ Bundle ID `com.infocuspaly.news` · SwiftUI · iOS 17+ · iPhone, and iPad with 
 | **Live** | What's streaming now, upcoming livestreams (games, concerts, ceremonies) and replays. |
 | **More** | Get involved (submit an announcement, saved stories) · About InFocus (About us and Contact rendered natively from the site, the staff directory by school year with bios and each person's stories) · Follow (Instagram, YouTube, TikTok, X, website; opens the app when installed) · App (settings, privacy policy, version). |
 
+Seasons: around Halloween, Thanksgiving and Christmas the app wears that season's colors and logo, with light decoration on Home (a cobweb and the odd bat, drifting leaves, gentle snow; off under Reduce Motion). The Portal decides which seasons are on (`GET /api/public/seasons`, inclusive `MM-DD` windows in the device's local time, first in `priority` wins); the app keeps the last good reply and shows no season if it has never had one. Settings → Appearance → Seasonal theme turns it off on the device.
+
 Notifications: the first launch explains the three alerts and only then asks iOS for permission. The device's APNs token is registered with the Portal (no account); tapping an alert opens that show, story or stream.
 
 ## Where the data comes from
@@ -32,7 +34,7 @@ InFocus/
   Design/       brand tokens (DESIGN.md), type, buttons, cards, loading/empty/error states
   Models/       shows, live, stories (WordPress mapping), HTML text, form, push payloads
   Services/     HTTP, Portal + WordPress clients, stores, preferences, push registration
-  Features/     Home, Shows, Stories, Saved, Live, Announce, Settings, Player
+  Features/     Home, Shows, Stories, Saved, Live, Announce, Settings, Player, Seasonal
   Resources/    assets, Lexend + Geist Mono (OFL), entitlements, privacy manifest
 InFocusTests/   decoding, HTML/story-page parsing, dates, form validation, push payloads
 scripts/        make-assets.swift, asc-profile.mjs, release-ios.sh
@@ -53,9 +55,9 @@ xcodebuild -project InFocus.xcodeproj -scheme InFocus \
   -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test CODE_SIGNING_ALLOWED=NO
 ```
 
-Debug-only launch arguments: `-InFocusPortalURL http://127.0.0.1:3000` (a local Portal), `-InFocusTab shows|stories|live|more`, `-InFocusMore about|staff|contact|settings`, `-InFocusOpen story:<id>|show:<videoId>|live:<videoId>`.
+Debug-only launch arguments: `-InFocusPortalURL http://127.0.0.1:3000` (a local Portal), `-InFocusTab shows|stories|live|more`, `-InFocusMore about|staff|contact|settings`, `-InFocusOpen story:<id>|show:<videoId>|live:<videoId>`, `-InFocusSeason christmas|thanksgiving|halloween|off` (ignores the Portal's season gate).
 
-Regenerate the icon and wordmarks from the InFocus 2026 Package: `swift scripts/make-assets.swift "<…>/InFocus 2026 Package/01 Logos"`.
+Regenerate the icon and wordmarks from the InFocus 2026 Package: `swift scripts/make-assets.swift "<…>/InFocus 2026 Package/01 Logos"`. The seasonal wordmarks and marks come from the seasonal packages: `swift scripts/make-assets.swift "<…>/InFocus Christmas 2026 Package/01 Logos" Christmas` (and `Thanksgiving`, `Halloween`).
 
 ## Release to TestFlight
 
