@@ -21,6 +21,10 @@ struct PortalClient: Sendable {
         try await get("api/public/live")
     }
 
+    func seasons() async throws -> SeasonGate {
+        try await get("api/public/seasons")
+    }
+
     // MARK: Writes
 
     struct DeviceRegistration: Encodable, Sendable {
