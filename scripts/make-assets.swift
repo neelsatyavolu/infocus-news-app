@@ -5,10 +5,16 @@
 // wordmarks for light / dark appearance.
 //
 //   swift scripts/make-assets.swift "<path to InFocus 2026 Package/01 Logos>"
+//
+// A seasonal package (same canvases) writes only its wordmark and mark, as
+// Wordmark<Season> / Mark<Season> (Features/Seasonal/SeasonArt.swift):
+//
+//   swift scripts/make-assets.swift "<…>/InFocus Christmas 2026 Package/01 Logos" Christmas
 import AppKit
 
 let logos = CommandLine.arguments.dropFirst().first
     ?? "\(NSHomeDirectory())/Downloads/InFocus/Show Resources/InFocus 2026 Package/01 Logos"
+let season = CommandLine.arguments.dropFirst(2).first ?? ""
 let assets = "InFocus/Resources/Assets.xcassets"
 let ink = NSColor(srgbRed: 0x0F / 255, green: 0x11 / 255, blue: 0x0F / 255, alpha: 1)
 
@@ -32,28 +38,51 @@ func render(width: Int, height: Int, opaque: Bool, to path: String, draw: (NSRec
     print("wrote \(path)")
 }
 
-// App icon: the white mark (Soft White + green ring) at the avatar's ~56% on Ink.
-let icon = load("Icon/infocus-icon-white.png")
-render(width: 1024, height: 1024, opaque: true, to: "\(assets)/AppIcon.appiconset/AppIcon.png") { canvas in
-    ink.setFill()
-    canvas.fill()
-    let side = canvas.width * 0.56
-    icon.draw(in: NSRect(x: (canvas.width - side) / 2, y: (canvas.height - side) / 2, width: side, height: side))
+/// A light / dark image set, created when it's new (seasonal sets).
+func imageSet(_ name: String) -> String {
+    let dir = "\(assets)/\(name)\(season).imageset"
+    try! FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+    let contents = """
+    {
+      "images" : [
+        { "filename" : "\(name)\(season).png", "idiom" : "universal", "scale" : "3x" },
+        { "appearances" : [ { "appearance" : "luminosity", "value" : "dark" } ], "filename" : "\(name)\(season)Dark.png", "idiom" : "universal", "scale" : "3x" }
+      ],
+      "info" : { "author" : "xcode", "version" : 1 }
+    }
+
+    """
+    try! contents.write(toFile: "\(dir)/Contents.json", atomically: true, encoding: .utf8)
+    return dir
+}
+
+// App icon (the everyday package only): the white mark (Soft White + green ring) at the avatar's ~56% on Ink.
+if season.isEmpty {
+    let icon = load("Icon/infocus-icon-white.png")
+    render(width: 1024, height: 1024, opaque: true, to: "\(assets)/AppIcon.appiconset/AppIcon.png") { canvas in
+        ink.setFill()
+        canvas.fill()
+        let side = canvas.width * 0.56
+        icon.draw(in: NSRect(x: (canvas.width - side) / 2, y: (canvas.height - side) / 2, width: side, height: side))
+    }
 }
 
 // Wordmarks at 3× of a 160pt-wide mark.
-for (name, file) in [("Wordmark", "Wordmark/infocus-wordmark-color.png"), ("WordmarkDark", "Wordmark/infocus-wordmark-white.png")] {
+let wordmarks = imageSet("Wordmark")
+for (name, file) in [("Wordmark\(season)", "Wordmark/infocus-wordmark-color.png"),
+                     ("Wordmark\(season)Dark", "Wordmark/infocus-wordmark-white.png")] {
     let image = load(file)
     let width = 480, height = Int((Double(width) * image.size.height / image.size.width).rounded())
-    render(width: width, height: height, opaque: false, to: "\(assets)/Wordmark.imageset/\(name).png") { canvas in
+    render(width: width, height: height, opaque: false, to: "\(wordmarks)/\(name).png") { canvas in
         image.draw(in: canvas)
     }
 }
 
 // The bare mark (color on light, white on dark), for empty states and onboarding.
-for (name, file) in [("Mark", "Icon/infocus-icon-color.png"), ("MarkDark", "Icon/infocus-icon-white.png")] {
+let marks = imageSet("Mark")
+for (name, file) in [("Mark\(season)", "Icon/infocus-icon-color.png"), ("Mark\(season)Dark", "Icon/infocus-icon-white.png")] {
     let image = load(file)
-    render(width: 384, height: 384, opaque: false, to: "\(assets)/Mark.imageset/\(name).png") { canvas in
+    render(width: 384, height: 384, opaque: false, to: "\(marks)/\(name).png") { canvas in
         image.draw(in: canvas)
     }
 }
