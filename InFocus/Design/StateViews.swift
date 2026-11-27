@@ -77,7 +77,7 @@ struct EmptyStateView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Image("Mark")
+            Image(SeasonArt.mark)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 56, height: 56)
@@ -113,7 +113,7 @@ struct Thumbnail: View {
                     if case .success(let image) = phase {
                         image.resizable().scaledToFill()
                     } else if case .failure = phase {
-                        Image("Mark").resizable().scaledToFit().padding(18).opacity(0.35)
+                        Image(SeasonArt.mark).resizable().scaledToFit().padding(18).opacity(0.35)
                     }
                 }
             }

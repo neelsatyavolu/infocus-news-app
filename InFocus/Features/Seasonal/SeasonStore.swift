@@ -7,8 +7,6 @@ import Observation
 /// Setting `active` also flips `SeasonPalette`, which Brand's colors read.
 @MainActor @Observable
 final class SeasonStore {
-    static let shared = SeasonStore()
-
     private let defaults: UserDefaults
     private let calendar: Calendar
     private let clock: () -> Date

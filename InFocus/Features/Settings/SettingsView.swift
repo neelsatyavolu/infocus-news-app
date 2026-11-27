@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(Preferences.self) private var preferences
     @Environment(PushManager.self) private var push
+    @Environment(SeasonStore.self) private var season
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -36,11 +37,16 @@ struct SettingsView: View {
             }
             .disabled(push.permission == .denied)
 
-            Section("Appearance") {
+            Section {
                 Picker("Theme", selection: $preferences.appearance) {
                     ForEach(Appearance.allCases) { Text($0.label).tag($0) }
                 }
                 .pickerStyle(.segmented)
+                Toggle("Seasonal theme", isOn: Binding(get: { !season.themeOff }, set: { season.themeOff = !$0 }))
+            } header: {
+                Text("Appearance")
+            } footer: {
+                Text("Holiday colors and a little decoration on Home around Halloween, Thanksgiving and Christmas.")
             }
 
         }

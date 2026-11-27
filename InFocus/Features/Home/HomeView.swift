@@ -6,6 +6,8 @@ struct HomeView: View {
     @Environment(ShowsStore.self) private var shows
     @Environment(LiveStore.self) private var live
     @Environment(Router.self) private var router
+    @Environment(SeasonStore.self) private var season
+    @Environment(\.scenePhase) private var scenePhase
     @State private var latestStories: Loadable<[Story]> = .idle
 
     var body: some View {
@@ -22,11 +24,19 @@ struct HomeView: View {
                 .padding(Brand.gutter)
                 .padding(.bottom, 16)
             }
+            .background {
+                if season.active == .halloween { SeasonCobweb() }
+            }
             .brandBackground()
+            .overlay {
+                if let active = season.active {
+                    SeasonDecor(season: active, running: router.tab == .home && scenePhase == .active)
+                }
+            }
             .readableMargins()
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Image("Wordmark").resizable().scaledToFit().frame(height: 26)
+                    Image(SeasonArt.wordmark).resizable().scaledToFit().frame(height: 26)
                         .accessibilityLabel("InFocus")
                 }
                 ToolbarItem(placement: .topBarTrailing) {

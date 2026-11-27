@@ -22,6 +22,8 @@ struct InFocusApp: App {
                 .tint(Brand.green)
                 .toggleStyle(SwitchToggleStyle(tint: Brand.fill))
                 .task { await model.push.start() }
+                .seasonalTheme(model.season)
+                .task { await model.season.load() }
         }
     }
 }

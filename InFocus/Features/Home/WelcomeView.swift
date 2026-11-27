@@ -12,7 +12,7 @@ struct WelcomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 16) {
-                    Image("Wordmark").resizable().scaledToFit().frame(height: 44)
+                    Image(SeasonArt.wordmark).resizable().scaledToFit().frame(height: 44)
                         .accessibilityLabel("InFocus")
                     Text("Paly's student broadcast network, in your pocket.")
                         .headline(.display, tracking: -0.6)

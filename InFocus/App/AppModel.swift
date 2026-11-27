@@ -57,6 +57,7 @@ final class AppModel {
     let shows = ShowsStore()
     let live = LiveStore()
     let saved = SavedStore()
+    let season = SeasonStore()
     let router: Router = {
         let router = Router()
         #if DEBUG
