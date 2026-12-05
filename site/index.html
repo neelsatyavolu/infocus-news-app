@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InFocus: the Paly student news app for iPhone</title>
+<meta name="description" content="Watch every InFocus News show, read the stories from infocusnews.tv, catch Paly games live and send an announcement for the show. Free on the App Store.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="InFocus: the Paly student news app for iPhone">
+<meta property="og:description" content="Every InFocus News show, Paly games live, and your announcement on the show.">
+<meta property="og:image" content="https://infocus.n3el.dev/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6818611200">
+<meta name="theme-color" content="#0f110f">
+<link rel="canonical" href="https://infocus.n3el.dev/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<!-- Palette and type from the InFocus Design System 2026 (DESIGN.md, section 10, dark surfaces), which outranks
+     the dealt palette: Ink page, Ink 2 cards, InFocus Green fills with Soft White text, Green on Dark for small
+     marks, Record Red for the live dot only; Lexend for every word, Geist Mono for times and counts; square corners,
+     flat colour. -->
+<style>
+:root {
+  --p-bg: #0f110f; --p-surface: #1a1d1a; --p-ink: #ecefea; --p-muted: #a3aba6;
+  --p-accent: #2bb36e; --p-accent-ink: #0f110f; --p-action: #0b6e3e; --p-action-ink: #ecefea;
+  --p-inv-bg: #f4f6f5; --p-inv-surface: #ffffff; --p-inv-ink: #0f110f; --p-inv-muted: #4b524d;
+  --p-inv-accent: #0b6e3e; --p-inv-accent-ink: #ecefea; --p-inv-action: #0b6e3e; --p-inv-action-ink: #ecefea;
+  --font-display: "Lexend", system-ui, sans-serif;
+  --font-text: "Lexend", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.025em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<style>
+  :focus-visible { outline-color: #2bb36e !important; }
+  .nav__logo img { display: block; height: 26px; width: auto; }
+  .t-lead, .section-head p, .card p, .faq__item p { color: #dce2de; }
+  /* a phone: the App Store screenshots in an Ink bezel; the bezel is the one round shape besides the logo */
+  .device { --dw: 260px; width: var(--dw); aspect-ratio: 1320 / 2868; flex: none; padding: 7px; background: #252925; border: 1px solid #2b302b; border-radius: calc(var(--dw) * .15); }
+  .device img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--dw) * .13); }
+  .phones { display: flex; justify-content: center; align-items: flex-end; gap: var(--s-5); }
+  .phones--hero { align-items: center; height: 100%; }
+  .phones--hero { gap: 0; background: none !important; }
+  .phones--hero .device:nth-child(2) { --dw: 320px; position: relative; z-index: 1; }
+  .phones--hero .device:not(:nth-child(2)) { --dw: 176px; }
+  .phones--hero .device:first-child { margin-right: -24px; }
+  .phones--hero .device:last-child { margin-left: -24px; }
+  #shows .device { --dw: 280px; }
+  .hero__cta .btn { width: auto !important; max-width: 100%; display: inline-flex; }
+  .store-btn { justify-content: center !important; gap: 12px; }
+  /* the green strip: the brand's role strip, a 4px bar on the left of a step or a fact */
+  .strip { border-left: 4px solid #0b6e3e; padding-left: var(--s-4); }
+  .facts { margin: var(--s-7) 0 0; display: grid; gap: var(--s-5); }
+  .facts div { border-top: 1px solid #2b302b; padding-top: var(--s-4); }
+  .facts dt { font-weight: 600; font-size: 17px; }
+  .facts dd { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: #dce2de; }
+  .live-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ee3a2a; margin-right: 10px; vertical-align: 1px; }
+  .faq-icon { display: none; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  #more .card .device { --dw: 196px; margin: var(--s-5) auto 0; }
+  #more .card { display: flex; flex-direction: column; }
+  .store-btn { display: inline-flex; align-items: center; gap: 10px; }
+  .store-btn svg { width: 18px; height: 18px; flex: none; }
+  #faq .ipad { border: 1px solid #2b302b; overflow: hidden; position: relative; height: 560px; }
+  #faq .faq + .btn, #faq .faq-cta { margin-top: var(--s-6); }
+  #faq .ipad img { position: absolute; inset: 0; }
+  #faq .ipad img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  @media (max-width: 1279px) { .phones--hero .device:nth-child(2) { --dw: 220px; } .phones--hero .device:not(:nth-child(2)) { --dw: 130px; } #shows .device { --dw: 210px; } }
+  @media (max-width: 1023px) { .phones--hero .device:not(:nth-child(2)) { display: none; } #faq .ipad { height: 420px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #shows .device { --dw: 300px; } #more .card .device { --dw: 150px; } }
+  @media (max-width: 639px) {
+    .device { --dw: 220px; }
+    .phones--hero .device:nth-child(2) { --dw: 220px; }
+    .phones:not(.phones--hero) .device + .device { display: none; }
+    .hero__media { min-height: 0 !important; }
+    #more .card .device { --dw: 150px; }
+    #shows .device { --dw: 170px; }
+    #shows .facts { margin-top: var(--s-5); gap: var(--s-4); }
+    #faq .ipad, #faq .faq-cta { display: none; }
+    #faq .faq-icon { display: block; width: 64px; height: 64px; border-radius: 14px; margin-bottom: var(--s-4); }
+    .store-btn { font-size: 16px; padding-inline: 16px; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (a free iPhone app for Palo Alto High School's student broadcast network)
+     deal: hero split, nav centre, close type, footer columns, rhythm flat, buttons solid, mark: the client's own wordmark
+     palette and type: the client's DESIGN.md (InFocus 2026) in place of the dealt palette and pairing
+     effect: none; the system is flat (no gradients, glass or glow) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="InFocus"><img src="img/WordmarkDark.png" width="480" height="129" alt="InFocus"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#shows">Shows</a></div>
+      <div class="nav__item"><a class="nav__link" href="#more">Stories and live</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6818611200">Get the app</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-5 hero__text">
+        <h1 id="hero-h">The Paly student news app</h1>
+        <p class="hero__lead">Every InFocus News show, the stories from infocusnews.tv and Paly games live, plus a form to get your announcement on the show. Free on iOS, for iPhone and iPad.</p>
+        <div class="hero__cta"><a class="btn btn--primary btn--xl store-btn" href="https://apps.apple.com/app/id6818611200"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Download on the App Store</a></div>
+      </div>
+      <div class="span-6 start-7 hero__media phones phones--hero" role="img" aria-label="Three iPhone screens of InFocus: the Shows list, Home with the latest show, and the Live schedule">
+        <div class="device"><img src="img/iphone-02-shows.jpg" width="644" height="1400" alt=""></div>
+        <div class="device"><img src="img/iphone-01-home.jpg" width="644" height="1400" alt="" fetchpriority="high"></div>
+        <div class="device"><img src="img/iphone-05-live.jpg" width="644" height="1400" alt=""></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section ground-surface" id="shows" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="shows-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="shows-h">Shows, season by season</h2>
+          <p class="t-lead">Every InFocus News episode plays in the app, with the announcements read on that show printed under the video.</p>
+          <dl class="facts">
+            <div><dt>Missed the morning show?</dt><dd>The latest one is the first thing on Home.</dd></div>
+            <div><dt>Looking for a club meeting time?</dt><dd>Each show lists its announcements in full, so you can read them instead of scrubbing.</dd></div>
+            <div><dt>Alerts</dt><dd>Turn them on and the app tells you when a new show is up.</dd></div>
+          </dl>
+        </div>
+        <div class="span-6 start-7 phones" role="img" aria-label="The Shows tab listing Season 31 episodes, and a show playing with its announcements underneath">
+          <div class="device"><img src="img/iphone-02-shows.jpg" width="644" height="1400" alt="" loading="lazy"></div>
+          <div class="device"><img src="img/iphone-03-show-announcements.jpg" width="644" height="1400" alt="" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more" style="--hm: 2" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="more-h">The app’s other tabs</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--open span-4 strip">
+          <h3>Stories tab</h3>
+          <p>News, features and commentary from infocusnews.tv. Search by headline or reporter, and save a story for later.</p>
+          <div class="device"><img src="img/iphone-04-stories.jpg" width="644" height="1400" alt="The Stories tab with category chips and a list of recent stories" loading="lazy"></div>
+        </article>
+        <article class="card card--open span-4 strip">
+          <h3><span class="live-dot" aria-hidden="true"></span>Live tab</h3>
+          <p>Paly games, concerts and ceremonies InFocus streams, what's coming up, and replays.</p>
+          <div class="device"><img src="img/iphone-05-live.jpg" width="644" height="1400" alt="The Live tab listing upcoming games and concerts with dates and places" loading="lazy"></div>
+        </article>
+        <article class="card card--open span-4 strip">
+          <h3>Announcement form</h3>
+          <p>Fill in the form and pick the show dates. Producers read each one before it airs.</p>
+          <div class="device"><img src="img/iphone-06-announce.jpg" width="644" height="1400" alt="The announcement form with name, email, the announcement and show dates" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head"><img class="faq-icon" src="img/app-icon-192.png" width="192" height="192" alt="The InFocus app icon" loading="lazy"><h2 id="faq-h">Questions about the app</h2></div>
+      <div class="grid grid--top fill">
+        <div class="span-6">
+        <div class="faq">
+          <div class="faq__item"><h3>Who makes it?</h3><p>Students in Paly's broadcast journalism program. InFocus is the school's student broadcast network.</p></div>
+          <div class="faq__item"><h3>Does it cost anything?</h3><p>No. It's free, and there's no account to make.</p></div>
+          <div class="faq__item"><h3>Does it work on iPad?</h3><p>Yes. Pages sit in a centred column, and video plays full screen.</p></div>
+          <div class="faq__item"><h3>What do the alerts cover?</h3><p>A new show, a new story, and InFocus going live. You choose which ones in Settings.</p></div>
+        </div>
+        <a class="btn btn--primary faq-cta" href="https://apps.apple.com/app/id6818611200">Download on the App Store</a>
+        </div>
+        <div class="ipad span-6 start-7"><img src="img/ipad-01-home.jpg" width="1200" height="1600" alt="InFocus on iPad: Home with the latest show and its announcements" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">InFocus for iPhone and iPad</h2>
+        <p>Free on the App Store. iOS 17 or later.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide store-btn" href="https://apps.apple.com/app/id6818611200"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Download on the App Store</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" aria-label="InFocus"><img src="img/WordmarkDark.png" width="480" height="129" alt="InFocus"></a>
+          <p class="footer__lede">Palo Alto High School's student broadcast network.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="#shows">Shows</a></li><li><a href="#more">Stories and live</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>InFocus</h3><ul><li><a href="https://infocusnews.tv">infocusnews.tv</a></li><li><a href="https://www.youtube.com/@infocusnews">YouTube</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="https://infocusportal.com/support">Support</a></li><li><a href="https://infocusportal.com/privacy">Privacy policy</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/neelsatyavolu/infocus-news-app">Repository</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 InFocus, Palo Alto High School</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://apps.apple.com/app/id6818611200">Download on the App Store</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
