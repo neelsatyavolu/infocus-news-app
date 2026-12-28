@@ -2,6 +2,8 @@
 
 The public app for **InFocus**, Palo Alto High School's student broadcast network: every InFocus News episode, the stories from [infocusnews.tv](https://infocusnews.tv), livestreamed games and events, and a way to send an announcement for the show.
 
+**[Get it on the App Store](https://apps.apple.com/us/app/infocus-news/id6818611200)** · [infocus.n3el.dev](https://infocus.n3el.dev)
+
 Bundle ID `com.infocuspaly.news` · SwiftUI · iOS 17+ · iPhone, and iPad with pages in a centered column · no third-party dependencies.
 
 ## What's in it
